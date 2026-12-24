@@ -1,0 +1,17 @@
+# data, runs and weights are never committed
+data/
+runs/
+results/
+weights/*.pt
+tests/yolov8n.pt
+*.pt
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# editors / os
+.idea/
+.vscode/
+.DS_Store
