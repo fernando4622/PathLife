@@ -119,8 +119,7 @@ def write_dataset(splits, out):
             "background": sum(1 for s in items if not s[2]),
             "instances": {c: instances[c] for c in CLASSES},
         }
-    yaml = ["path: " + out.resolve().as_posix(), "train: train/images", "val: val/images",
-            "test: test/images", "names:"] + [f"  {i}: {c}" for i, c in enumerate(CLASSES)]
+    yaml = ["train: train/images", "val: val/images", "test: test/images", "names:"] + [f"  {i}: {c}" for i, c in enumerate(CLASSES)]
     (out / "data.yaml").write_text("\n".join(yaml) + "\n")
     return stats
 

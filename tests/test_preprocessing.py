@@ -69,6 +69,7 @@ def test_data_yaml(tmp_path):
     _, _, out = build(tmp_path)
     text = (out / "data.yaml").read_text()
     assert "train: train/images" in text and "3: D40" in text
+    assert "path:" not in text  # relative to the yaml, so the dataset can be moved or zipped
 
 
 def test_yolo_lines_convert_back_to_the_original_pixels(tmp_path):

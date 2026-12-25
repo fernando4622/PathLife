@@ -6,7 +6,7 @@ and simply run the same command again after a disconnect: if an unfinished ``las
 found, training continues from it (optimizer, scheduler and epoch counter included).
 
 Usage:
-    python src/train.py --data data/rdd2022/data.yaml --project /content/drive/MyDrive/pathlife/runs
+    python src/train.py --data data/rdd2022/data.yaml --project /content/drive/MyDrive/PathLife/runs
 """
 from __future__ import annotations
 
