@@ -96,17 +96,23 @@ Colab sessions have usage limits, so training is built to survive disconnections
   includes the optimizer.
 - Running the same command again after a disconnection resumes from `last.pt`. If the run had
   already finished, nothing happens.
-- The dataset is downloaded to Colab's local disk in every session (the notebook uses `wget` and
-  `unzip`) and is not stored on Drive.
+- The dataset always lives on Colab's local disk, which is erased at the end of each session. If
+  `pathlife_rdd2022.zip` (the output of `preprocessing.py`, zipped) is in `MyDrive/PathLife/`, the
+  notebook copies and unzips it; otherwise it downloads RDD2022 from figshare and builds the
+  dataset again.
 
 ```bash
 python src/preprocessing.py --input /content/rdd2022_raw --out /content/data/rdd2022
 python src/train.py --data /content/data/rdd2022/data.yaml \
-    --project /content/drive/MyDrive/pathlife/runs --epochs 100 --save-period 5
+    --project /content/drive/MyDrive/PathLife/runs --epochs 100 --save-period 5
 ```
 
 Defaults: `yolov8m.pt`, 640 px, batch 16, patience 30. Any Ultralytics detector works through
 `--model`.
+
+No augmentation is applied to the dataset on disk. Training uses Ultralytics' default online
+augmentation settings (mosaic, horizontal flip, HSV colour jitter, scale and translation),
+unchanged.
 
 ## Evaluation
 
@@ -241,17 +247,23 @@ desconexiones:
   numeración empieza en 0). Cada copia pesa unas tres veces los pesos porque incluye el optimizador.
 - Al ejecutar el mismo comando después de una desconexión, continúa desde `last.pt`. Si la
   corrida ya había terminado, no hace nada.
-- El dataset se descarga al disco local de Colab en cada sesión (el notebook usa `wget` y
-  `unzip`) y no se guarda en Drive.
+- El dataset siempre vive en el disco local de Colab, que se borra al terminar cada sesión. Si
+  `pathlife_rdd2022.zip` (el resultado de `preprocessing.py`, comprimido) está en
+  `MyDrive/PathLife/`, el notebook lo copia y lo descomprime; si no, descarga RDD2022 de figshare
+  y construye el dataset de nuevo.
 
 ```bash
 python src/preprocessing.py --input /content/rdd2022_raw --out /content/data/rdd2022
 python src/train.py --data /content/data/rdd2022/data.yaml \
-    --project /content/drive/MyDrive/pathlife/runs --epochs 100 --save-period 5
+    --project /content/drive/MyDrive/PathLife/runs --epochs 100 --save-period 5
 ```
 
 Valores por defecto: `yolov8m.pt`, 640 px, batch 16, paciencia 30. Con `--model` sirve cualquier
 detector de Ultralytics.
+
+No se aplica augmentation al dataset en disco. El entrenamiento usa el augmentation online por
+defecto de Ultralytics (mosaic, volteo horizontal, variación de color HSV, escala y traslación),
+sin cambios.
 
 ## Evaluación
 
